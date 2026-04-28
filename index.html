@@ -1,0 +1,557 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#F4A60B;--gd:#c47e00;--gdx:#9a6200;--gl:#fff8e6;--gm:#fde8a0;
+  --ink:#1a1a1a;--sub:#6d6d6d;--hint:#b5b5b5;
+  --sf:#fff;--bg:#f7f5f0;--bd:#e8e0d0;
+  --cr:#d72c0d;--crl:#fff4f4;
+  --bl:#005bd3;--bll:#eaf1fc;
+  --r:8px;--rl:12px;
+  --sh:0 1px 3px rgba(0,0,0,.09),0 0 0 1px rgba(0,0,0,.05);
+  --shm:0 4px 14px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.05);
+}
+.app{font-family:'Inter',sans-serif;background:var(--bg);border-radius:16px}
+.topbar{background:linear-gradient(135deg,#1a1200 0%,#2e1f00 60%,#3d2a00 100%);padding:0 20px;height:50px;display:flex;align-items:center;gap:12px;border-radius:16px 16px 0 0;position:sticky;top:0;z-index:100}
+.tb-icon{width:28px;height:28px;background:var(--g);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.tb-name{color:#F6B637;font-size:14px;font-weight:800}
+.tb-sep{width:1px;height:18px;background:rgba(255,255,255,.15);margin:0 2px}
+.tb-page{color:rgba(255,255,255,.55);font-size:12px;font-weight:500}
+.tb-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.live-badge{background:rgba(244,166,11,.12);border:1px solid rgba(244,166,11,.3);border-radius:6px;padding:3px 10px;display:flex;align-items:center;gap:6px}
+.ld{width:6px;height:6px;background:#F6B637;border-radius:50%;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.lt{color:#F6B637;font-family:'Inter',monospace;font-size:13px;font-weight:700;min-width:90px;letter-spacing:.3px}
+.dt{color:rgba(255,255,255,.45);font-size:11px;font-weight:500}
+.main{padding:18px}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.pt{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.4px}
+.ps{font-size:12px;color:var(--sub);margin-top:2px}
+.badge-live{display:inline-flex;align-items:center;gap:5px;background:var(--gl);border:1px solid var(--gm);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--gdx)}
+.kb-bar{background:#fffbf0;border:1px solid #fde8a0;border-radius:var(--r);padding:8px 14px;display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.kb-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--gdx);font-weight:500}
+.kk{background:#fff;border:1px solid #fde8a0;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;color:var(--gdx);font-family:monospace;box-shadow:0 2px 0 #F4A60B;line-height:1.7}
+.sh{font-size:11px;font-weight:700;color:var(--sub);margin-bottom:9px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.7px}
+.sh::after{content:'';flex:1;height:1px;background:var(--bd)}
+.bg{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:18px}
+.bb{background:var(--sf);border:2px solid var(--bd);border-radius:var(--rl);padding:11px 4px 9px;cursor:pointer;text-align:center;font-family:'Inter',sans-serif;transition:all .12s;box-shadow:var(--bd) 0px 4px 2px,rgba(0,0,0,.15) 0px 5px 4px}
+.bb:hover{border-color:var(--g);background:var(--gl);transform:translateY(-2px)}
+.bb:active{transform:translateY(2px);box-shadow:var(--gm) 0px 2px 1px,rgba(0,0,0,.1) 0px 2px 3px}
+.bb.on{border-color:var(--g);background:var(--gl);box-shadow:var(--gd) 0px 4px 2px,rgba(0,0,0,.2) 0px 5px 4px}
+.bi{font-size:20px;display:block;margin-bottom:4px}
+.bl2{font-size:10px;color:var(--sub);font-weight:600;line-height:1.3}
+.bb.on .bl2{color:var(--gdx)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);box-shadow:var(--sh);overflow:hidden;transition:box-shadow .15s}
+.ch{padding:11px 14px 9px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.ct{font-size:12px;font-weight:700;color:var(--ink)}
+.sp{background:var(--g);color:#1a1200;font-size:10px;font-weight:800;border-radius:20px;padding:2px 8px;box-shadow:#c47e00 0 2px 0,rgba(0,0,0,.15) 0 3px 2px}
+.cb{padding:12px 14px}
+.card.fc{box-shadow:0 0 0 3px rgba(244,166,11,.25),var(--sh)}
+.card.fc .ch{background:#fffbf0}
+.card.auto-filled{box-shadow:0 0 0 3px rgba(244,166,11,.4),var(--sh);border-color:var(--g)}
+.card.auto-filled .ch{background:var(--gl)}
+.auto-tag{display:inline-flex;align-items:center;gap:4px;background:var(--g);color:#1a1200;font-size:9px;font-weight:800;border-radius:20px;padding:2px 7px;letter-spacing:.3px;box-shadow:#c47e00 0 2px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.il{font-size:11px;font-weight:600;color:var(--sub);margin-bottom:5px}
+.ir{display:flex;align-items:center;background:var(--bg);border:1.5px solid var(--bd);border-radius:var(--r);padding:0 11px;height:46px;transition:all .13s;gap:5px}
+.ir:focus-within{border-color:var(--g);background:#fff;box-shadow:0 0 0 3px rgba(244,166,11,.15)}
+.ir.auto-glow{border-color:var(--g);background:#fffdf5;animation:glow-pulse .5s ease}
+@keyframes glow-pulse{0%{box-shadow:0 0 0 0 rgba(244,166,11,.5)}50%{box-shadow:0 0 0 6px rgba(244,166,11,.15)}100%{box-shadow:0 0 0 3px rgba(244,166,11,.18)}}
+.pfx{font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
+.inf{border:none;outline:none;background:transparent;font-size:22px;font-weight:700;color:var(--ink);font-family:'Inter',monospace;width:100%;height:100%}
+.inf::placeholder{color:var(--hint);font-weight:400;font-size:18px}
+.inf.auto-val{color:var(--gdx)}
+.rc{border-radius:var(--rl);padding:14px 16px;border:1.5px solid;transition:all .2s}
+.rc.tot{background:var(--gl);border-color:var(--gm)}
+.rc.chg{background:#fff8ec;border-color:#fde8a0}
+.rc.set{background:linear-gradient(135deg,#2e1f00,#3d2a00);border-color:#c47e00}
+.rl2{font-size:10px;font-weight:700;letter-spacing:.8px;margin-bottom:6px;text-transform:uppercase}
+.rc.tot .rl2{color:var(--gd)}
+.rc.chg .rl2{color:var(--gdx)}
+.rc.set .rl2{color:rgba(246,182,55,.7)}
+.rv{font-family:'Inter',monospace;font-weight:800;font-size:26px;line-height:1;transition:all .2s}
+.rc.tot .rv{color:var(--gdx)}
+.rc.chg .rv{color:var(--gdx)}
+.rc.set .rv{color:#F6B637;font-size:28px}
+.float-box{background:var(--sf);border:2px solid var(--g);border-radius:var(--rl);overflow:hidden;margin-bottom:12px;box-shadow:#F4A60B 0 4px 0,rgba(0,0,0,.18) 0 6px 6px}
+.fb-head{background:linear-gradient(135deg,#2e1f00,#4a3200);padding:11px 15px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.fb-title{color:#F6B637;font-size:12px;font-weight:800}
+.fb-sub{color:rgba(246,182,55,.6);font-size:11px}
+.fb-body{padding:14px}
+.fb-info{font-size:12px;color:var(--sub);margin-bottom:12px;background:var(--gl);border-radius:6px;padding:8px 11px;border-left:3px solid var(--g);line-height:1.5}
+.notes-label{font-size:10px;font-weight:700;color:var(--sub);letter-spacing:.6px;text-transform:uppercase;margin-bottom:7px}
+.notes-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.note-btn{background:var(--bg);border:2px solid var(--bd);border-radius:9px;padding:9px 3px 7px;cursor:pointer;text-align:center;font-family:'Inter',sans-serif;position:relative;overflow:hidden;transition:all .12s;box-shadow:var(--bd) 0 4px 1px,rgba(0,0,0,.12) 0 5px 3px}
+.note-btn::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--bd)}
+.note-btn.avail{border-color:var(--gm);background:var(--gl);box-shadow:var(--gm) 0 4px 1px,rgba(0,0,0,.12) 0 5px 3px}
+.note-btn.avail::before{background:var(--g)}
+.note-btn.avail:hover{border-color:var(--g);transform:translateY(-2px)}
+.note-btn.avail:active{transform:translateY(2px)}
+.note-btn.selected{border-color:var(--g);background:#fff3cc;box-shadow:var(--gd) 0 4px 1px,rgba(0,0,0,.18) 0 5px 4px;transform:translateY(-1px)}
+.note-btn.selected::before{background:var(--gdx)}
+.note-btn.insuf{border-color:#fecfc8;background:var(--crl);opacity:.6;cursor:not-allowed;box-shadow:none}
+.note-btn.insuf::before{background:var(--cr)}
+.note-val{font-size:12px;font-weight:800;color:var(--ink)}
+.note-btn.insuf .note-val{color:var(--cr)}
+.note-btn.selected .note-val{color:var(--gdx)}
+.note-sub{font-size:9px;font-weight:600;color:var(--sub);margin-top:3px;line-height:1.2}
+.note-btn.avail .note-sub{color:var(--gd)}
+.note-btn.selected .note-sub{color:var(--gdx);font-weight:700}
+.note-btn.insuf .note-sub{color:var(--cr)}
+.combo-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:9px 11px;min-height:40px;margin-bottom:8px}
+.combo-chip{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,#2e1f00,#4a3200);color:#F6B637;border-radius:5px;padding:3px 7px;font-size:11px;font-weight:700;font-family:'Inter',monospace;animation:chipIn .15s ease;box-shadow:#c47e00 0 2px 0,rgba(0,0,0,.15) 0 3px 2px}
+@keyframes chipIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.chip-rm{background:rgba(246,182,55,.2);border:none;border-radius:3px;color:#F6B637;cursor:pointer;width:15px;height:15px;font-size:9px;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .1s}
+.chip-rm:hover{background:rgba(246,182,55,.4)}
+.combo-empty{font-size:11px;color:var(--hint);font-style:italic}
+.combo-total{display:flex;align-items:center;justify-content:space-between;padding:7px 11px;background:var(--gl);border-radius:var(--r);border:1px solid var(--gm);margin-bottom:12px}
+.ct-lbl{font-size:11px;font-weight:600;color:var(--sub)}
+.ct-val{font-size:15px;font-weight:800;font-family:'Inter',monospace;color:var(--gdx)}
+.fb-result{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.frc{border-radius:var(--r);padding:11px 12px;border:1.5px solid}
+.frc.a{background:#fff8e6;border-color:var(--gm)}
+.frc.b{background:var(--gl);border-color:var(--gm)}
+.frc.c{background:linear-gradient(135deg,#2e1f00,#4a3200);border-color:#c47e00}
+.frl{font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px}
+.frc.a .frl{color:var(--gdx)}.frc.b .frl{color:var(--gd)}.frc.c .frl{color:rgba(246,182,55,.6)}
+.frv{font-family:'Inter',monospace;font-weight:800;font-size:16px}
+.frc.a .frv{color:var(--gdx)}.frc.b .frv{color:var(--gdx)}.frc.c .frv{color:#F6B637}
+.auto-arrow{text-align:center;font-size:16px;color:var(--g);margin:4px 0;animation:bounce .6s ease infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(4px)}}
+.warn{background:var(--crl);border:1.5px solid #feb6a3;border-radius:var(--r);padding:10px 13px;font-size:13px;font-weight:600;color:var(--cr);display:none;align-items:center;gap:8px;margin-bottom:10px}
+.add-btn{--bg:#F4A60B;--text-color:#1a1200;width:100%;position:relative;border:none;background:var(--bg);color:var(--text-color);padding:.9em 1em;font-weight:800;text-transform:uppercase;transition:.15s;border-radius:7px;opacity:.92;letter-spacing:1.5px;font-size:14px;font-family:'Inter',sans-serif;cursor:pointer;margin:12px 0;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:#c47e00 0px 7px 2px,rgba(0,0,0,.25) 0px 8px 5px}
+.add-btn:hover{opacity:1}
+.add-btn:active{top:4px;box-shadow:#c47e00 0px 3px 2px,rgba(0,0,0,.15) 0px 3px 5px}
+.add-btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;top:0}
+.btn-icon{width:22px;height:22px;background:rgba(26,18,0,.15);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.add-btn.flash{animation:fl .25s ease}
+@keyframes fl{0%{top:0}30%{top:4px;box-shadow:#c47e00 0px 3px 2px,rgba(0,0,0,.15) 0px 3px 5px}100%{top:0}}
+.div{height:1px;background:var(--bd);margin:18px 0}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rbtn{--bg:#e74c3c;--text-color:#fff;position:relative;border:none;background:var(--bg);color:var(--text-color);padding:.5em 1.1em;font-weight:800;text-transform:uppercase;transition:.15s;border-radius:5px;opacity:.85;letter-spacing:1px;font-size:11px;font-family:'Inter',sans-serif;cursor:pointer;box-shadow:#c0392b 0px 5px 2px,rgba(0,0,0,.2) 0px 6px 4px}
+.rbtn:hover{opacity:1}
+.rbtn:active{top:3px;box-shadow:#c0392b 0px 2px 2px,rgba(0,0,0,.1) 0px 2px 3px}
+/* SUMMARY CARDS */
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:20px}
+.sc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:13px 14px;box-shadow:var(--sh);transition:transform .2s}
+.sc.hl{background:linear-gradient(135deg,#2e1f00,#4a3200);border-color:#c47e00;box-shadow:#c47e00 0 4px 0,rgba(0,0,0,.2) 0 5px 4px}
+.sc.ord .sv{color:var(--bl)}
+.sl{font-size:10px;font-weight:700;color:var(--sub);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
+.sc.hl .sl{color:rgba(246,182,55,.6)}
+.sv{font-size:20px;font-weight:800;color:var(--ink);font-family:'Inter',monospace;transition:all .2s}
+.sc.hl .sv{color:#F6B637}
+.ss{font-size:10px;color:var(--sub);margin-top:2px}
+.sc.hl .ss{color:rgba(246,182,55,.4)}
+
+/* ── ORDER HISTORY ── */
+.hist-wrap{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);overflow:hidden;box-shadow:var(--sh)}
+.hist-bar{background:linear-gradient(135deg,#2e1f00,#4a3200);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.hist-title{color:#F6B637;font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px}
+.hist-count{background:var(--g);color:#1a1200;font-size:11px;font-weight:800;border-radius:20px;padding:2px 10px;box-shadow:#c47e00 0 2px 0}
+.hist-actions{display:flex;gap:6px;align-items:center}
+.clr-btn{--bg:#e74c3c;position:relative;border:none;background:var(--bg);color:#fff;padding:.3em .8em;font-weight:800;text-transform:uppercase;transition:.12s;border-radius:5px;opacity:.85;letter-spacing:.8px;font-size:10px;font-family:'Inter',sans-serif;cursor:pointer;box-shadow:#c0392b 0px 4px 2px,rgba(0,0,0,.2) 0px 5px 3px}
+.clr-btn:hover{opacity:1}
+.clr-btn:active{top:2px;box-shadow:#c0392b 0px 2px 1px}
+.save-badge{background:rgba(80,200,120,.15);border:1px solid rgba(80,200,120,.4);border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;color:#1a7a40;display:flex;align-items:center;gap:4px}
+.save-dot{width:5px;height:5px;background:#50c878;border-radius:50%}
+
+/* TABLE */
+.hist-table{width:100%;border-collapse:collapse}
+.hist-table th{padding:9px 14px;font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;background:var(--bg);border-bottom:1px solid var(--bd);text-align:left}
+.hist-table th.r{text-align:right}
+.hist-table td{padding:11px 14px;font-size:12px;color:var(--ink);border-bottom:1px solid var(--bd);vertical-align:middle}
+.hist-table tr:last-child td{border-bottom:none}
+.hist-table tr{transition:background .1s;animation:rowIn .2s ease}
+@keyframes rowIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.hist-table tr:hover td{background:#fffbf0}
+.mono{font-family:'Inter',monospace;font-weight:700;text-align:right}
+.green{color:var(--gdx)}
+.amber{color:#9a6200}
+.br-tag{display:inline-flex;align-items:center;background:var(--gl);border:1px solid var(--gm);border-radius:20px;padding:2px 8px;font-size:10px;font-weight:700;color:var(--gdx)}
+.idx-badge{width:24px;height:24px;background:var(--bg);border:1px solid var(--bd);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--sub)}
+.del-row-btn{width:24px;height:24px;background:none;border:1px solid var(--bd);border-radius:5px;cursor:pointer;color:var(--sub);font-size:11px;display:inline-flex;align-items:center;justify-content:center;transition:all .12s}
+.del-row-btn:hover{background:var(--crl);border-color:var(--cr);color:var(--cr)}
+.time-chip{font-size:10px;color:var(--hint);font-family:'Inter',monospace}
+.empty-hist{text-align:center;padding:36px 20px}
+.ei{font-size:36px;opacity:.3;margin-bottom:10px}
+.et{font-size:13px;color:var(--sub)}
+.storage-note{background:var(--bll);border:1px solid #c5d9f5;border-radius:var(--r);padding:8px 12px;font-size:11px;color:var(--bl);font-weight:600;display:flex;align-items:center;gap:7px;margin-top:10px}
+</style>
+
+<div class="app">
+<div class="topbar">
+  <div class="tb-icon">&#128666;</div>
+  <span class="tb-name">Haq's International</span>
+  <div class="tb-sep"></div>
+  <span class="tb-page">Delivery Change Management</span>
+  <div class="tb-r">
+    <div class="live-badge"><span class="ld"></span><span class="lt" id="clk">--:--:-- --</span></div>
+    <span class="dt" id="dt"></span>
+  </div>
+</div>
+
+<div class="main">
+<div class="ph">
+  <div><div class="pt">Change Management POS</div><div class="ps">Rider ke liye change aur settlement</div></div>
+  <span class="badge-live">&#9679; Live Session</span>
+</div>
+
+<div class="kb-bar">
+  <span style="font-size:11px;font-weight:800;color:var(--gdx)">&#9113; Keys:</span>
+  <span class="kb-item"><kbd class="kk">Enter</kbd> Next</span>
+  <span class="kb-item"><kbd class="kk">&#8593;&#8595;</kbd> +/-</span>
+  <span class="kb-item"><kbd class="kk">Esc</kbd> Clear</span>
+  <span class="kb-item"><kbd class="kk">Enter</kbd> last = Add</span>
+</div>
+
+<div class="sh">Branch Select Karen</div>
+<div class="bg">
+  <button class="bb on" data-b="Super Grocery" onclick="selB(this)"><span class="bi">&#127809;</span><span class="bl2">Grocery</span></button>
+  <button class="bb" data-b="Bakery" onclick="selB(this)"><span class="bi">&#127838;</span><span class="bl2">Bakery</span></button>
+  <button class="bb" data-b="Fast Food" onclick="selB(this)"><span class="bi">&#127828;</span><span class="bl2">Fast Food</span></button>
+  <button class="bb" data-b="Cosmetic" onclick="selB(this)"><span class="bi">&#128137;</span><span class="bl2">Cosmetic</span></button>
+  <button class="bb" data-b="Pharmacy" onclick="selB(this)"><span class="bi">&#128138;</span><span class="bl2">Pharmacy</span></button>
+  <button class="bb" data-b="Stationary" onclick="selB(this)"><span class="bi">&#128221;</span><span class="bl2">Stationary</span></button>
+</div>
+
+<div class="sh">Order Details</div>
+<div class="two">
+  <div class="card" id="card-iItems">
+    <div class="ch"><span class="ct">&#127809; Saman ka Bill</span><span class="sp">Step 1</span></div>
+    <div class="cb"><div class="ir"><span class="pfx">Rs.</span><input class="inf" id="iItems" type="number" placeholder="0" min="0" oninput="calc()"></div></div>
+  </div>
+  <div class="card" id="card-iDel">
+    <div class="ch"><span class="ct">&#128666; Delivery Fee</span><span class="sp">Step 2</span></div>
+    <div class="cb"><div class="ir"><span class="pfx">Rs.</span><input class="inf" id="iDel" type="number" placeholder="0" min="0" oninput="calc()"></div></div>
+  </div>
+</div>
+<div class="rc tot" style="margin-bottom:14px"><div class="rl2">Total Customer Bill</div><div class="rv" id="rBill">Rs. 0</div></div>
+
+<div class="float-box">
+  <div class="fb-head">
+    <span class="fb-title">&#129427; Owner Rider ko Kitna Float De?</span>
+    <span class="fb-sub">Pakistani notes ke mutabiq</span>
+  </div>
+  <div class="fb-body">
+    <div class="fb-info" id="fbInfo">Pehle Bill bharein — phir note select karen jo customer dega.</div>
+    <div class="notes-label">&#127475;&#127472; Customer ne kaunsa note diya?</div>
+    <div class="notes-grid">
+      <button class="note-btn" data-n="10"   onclick="selectNote(10)"   disabled><div class="note-val">Rs.10</div><div class="note-sub" id="ns10">—</div></button>
+      <button class="note-btn" data-n="20"   onclick="selectNote(20)"   disabled><div class="note-val">Rs.20</div><div class="note-sub" id="ns20">—</div></button>
+      <button class="note-btn" data-n="50"   onclick="selectNote(50)"   disabled><div class="note-val">Rs.50</div><div class="note-sub" id="ns50">—</div></button>
+      <button class="note-btn" data-n="100"  onclick="selectNote(100)"  disabled><div class="note-val">Rs.100</div><div class="note-sub" id="ns100">—</div></button>
+      <button class="note-btn" data-n="500"  onclick="selectNote(500)"  disabled><div class="note-val">Rs.500</div><div class="note-sub" id="ns500">—</div></button>
+      <button class="note-btn" data-n="1000" onclick="selectNote(1000)" disabled><div class="note-val">Rs.1000</div><div class="note-sub" id="ns1000">—</div></button>
+      <button class="note-btn" data-n="5000" onclick="selectNote(5000)" disabled><div class="note-val">Rs.5000</div><div class="note-sub" id="ns5000">—</div></button>
+    </div>
+    <div class="combo-row" id="comboRow"><span class="combo-empty">Koi note select nahi...</span></div>
+    <div class="combo-total" id="comboTotal" style="display:none"><span class="ct-lbl">Notes ka Total:</span><span class="ct-val" id="comboVal">Rs. 0</span></div>
+    <div class="fb-result">
+      <div class="frc a"><div class="frl">Bill Amount</div><div class="frv" id="frBill">—</div></div>
+      <div class="frc b"><div class="frl">Customer Diya</div><div class="frv" id="frGiven">—</div></div>
+      <div class="frc c"><div class="frl">&#9989; Change De</div><div class="frv" id="frChng">—</div></div>
+    </div>
+    <div class="auto-arrow" id="autoArrow" style="display:none">&#8659; Float field mein auto fill ho gaya</div>
+  </div>
+</div>
+
+<div class="sh">Payment Details</div>
+<div class="two">
+  <div class="card" id="card-iFloat">
+    <div class="ch"><span class="ct">&#129427; Owner ne Rider ko diya (Float)</span><span class="sp" id="floatTag">Step 3</span></div>
+    <div class="cb"><div class="il" id="floatHint">Change Float (PKR)</div><div class="ir" id="floatIr"><span class="pfx">Rs.</span><input class="inf" id="iFloat" type="number" placeholder="0" min="0" oninput="onFloatManualEdit()"></div></div>
+  </div>
+  <div class="card" id="card-iCust">
+    <div class="ch"><span class="ct">&#128176; Customer ne diya</span><span class="sp">Step 4</span></div>
+    <div class="cb"><div class="il">Customer Payment (PKR)</div><div class="ir"><span class="pfx">Rs.</span><input class="inf" id="iCust" type="number" placeholder="0" min="0" oninput="calc()"></div></div>
+  </div>
+</div>
+
+<div class="warn" id="warn"><span>&#9888;</span><span>Customer ne bill se <strong id="wAmt">0</strong> Rs. kam diye!</span></div>
+<div class="two" style="margin-bottom:0">
+  <div class="rc chg"><div class="rl2">Customer ko Wapas Change</div><div class="rv" id="rChng">Rs. 0</div></div>
+  <div class="rc set"><div class="rl2">&#9989; Rider Owner ko De</div><div class="rv" id="rOwes">Rs. 0</div></div>
+</div>
+
+<button class="add-btn" id="addBtn" onclick="addLog()" disabled>
+  <span class="btn-icon">&#43;</span>Order Add Karen
+</button>
+
+<div class="div"></div>
+
+<!-- SESSION SUMMARY -->
+<div class="top-bar">
+  <div class="sh" style="margin:0;flex:1">Session Summary</div>
+  <button class="rbtn" onclick="resetSession()">&#128465; Session Reset</button>
+</div>
+<div class="sr">
+  <div class="sc ord"><div class="sl">Total Orders</div><div class="sv" id="sO">0</div><div class="ss">Is session</div></div>
+  <div class="sc"><div class="sl">Bills Total</div><div class="sv" id="sB">Rs. 0</div><div class="ss">Collected</div></div>
+  <div class="sc"><div class="sl">Float Diya</div><div class="sv" id="sF">Rs. 0</div><div class="ss">Owner ne diya</div></div>
+  <div class="sc hl"><div class="sl">Owner Ko Wapas</div><div class="sv" id="sS">Rs. 0</div><div class="ss">Float + Bills</div></div>
+</div>
+
+<!-- ORDER HISTORY — saved in localStorage -->
+<div class="hist-wrap">
+  <div class="hist-bar">
+    <span class="hist-title">
+      &#128203; Order History
+      <span class="hist-count" id="histCount">0</span>
+    </span>
+    <div class="hist-actions">
+      <span class="save-badge"><span class="save-dot"></span> Chrome Storage Saved</span>
+      <button class="clr-btn" onclick="clearHistory()">&#128465; Sab Hatao</button>
+    </div>
+  </div>
+  <div id="histBody">
+    <div class="empty-hist" id="emptyHist">
+      <div class="ei">&#128203;</div>
+      <div class="et">Abhi koi order nahi. Order add karein — yahan save hoga.</div>
+    </div>
+    <table class="hist-table" id="histTable" style="display:none">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Waqt</th>
+          <th>Branch</th>
+          <th class="r">Bill</th>
+          <th class="r">Float</th>
+          <th class="r">C. Diya</th>
+          <th class="r">Change</th>
+          <th class="r">Owner Ko</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="histTbody"></tbody>
+    </table>
+  </div>
+  <div class="storage-note">
+    &#128190; Ye data aapke Chrome browser mein save hai — tab band karne ke baad bhi rehta hai
+  </div>
+</div>
+
+</div></div>
+
+<script>
+const STORAGE_KEY='haqs_orders_v1';
+let orders=[], branch='Super Grocery', selNotes=[], curBill=0, autoFilled=false;
+const seq=['iItems','iDel','iFloat','iCust'];
+
+// ── LOAD FROM STORAGE ──
+function loadStorage(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(raw) orders=JSON.parse(raw);
+    else orders=[];
+  }catch(e){orders=[]}
+  renderHistory();updateSummary();
+}
+
+function saveStorage(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(orders))}catch(e){}
+}
+
+function selB(b){document.querySelectorAll('.bb').forEach(x=>x.classList.remove('on'));b.classList.add('on');branch=b.dataset.b}
+function fmt(n){return 'Rs. '+Math.round(n).toLocaleString('en-PK')}
+function fmtTime(ts){
+  const d=new Date(ts);
+  let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),s=String(d.getSeconds()).padStart(2,'0');
+  const ap=h>=12?'PM':'AM';h=h%12||12;
+  return String(h).padStart(2,'0')+':'+m+' '+ap;
+}
+function fmtDate(ts){
+  const d=new Date(ts);
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return d.getDate()+' '+months[d.getMonth()];
+}
+
+function setFocus(id){
+  seq.forEach(s=>{const c=document.getElementById('card-'+s);if(c)c.classList.remove('fc')});
+  const el=document.getElementById(id);if(!el)return;
+  requestAnimationFrame(()=>{el.focus();el.select()});
+  const c=document.getElementById('card-'+id);if(c)c.classList.add('fc');
+}
+
+seq.forEach((id,i)=>{
+  const el=document.getElementById(id);
+  el.addEventListener('focus',()=>{
+    seq.forEach(s=>{const c=document.getElementById('card-'+s);if(c)c.classList.remove('fc')});
+    const c=document.getElementById('card-'+id);if(c)c.classList.add('fc');
+  });
+  el.addEventListener('blur',()=>{const c=document.getElementById('card-'+id);if(c)c.classList.remove('fc')});
+  el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();
+      if(i<seq.length-1)setFocus(seq[i+1]);
+      else{const b=document.getElementById('addBtn');if(!b.disabled){b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),250);addLog()}}
+    }
+    if(e.key==='Escape'){e.preventDefault();clearForm();setFocus('iItems')}
+  });
+});
+
+function updateNotes(bill){
+  curBill=bill;
+  const info=document.getElementById('fbInfo');
+  if(bill<=0){
+    info.textContent='Pehle Bill bharein — phir note select karen jo customer dega.';
+    [10,20,50,100,500,1000,5000].forEach(n=>{
+      const b=document.querySelector(`.note-btn[data-n="${n}"]`);
+      const s=document.getElementById('ns'+n);
+      if(b){b.className='note-btn';b.disabled=true}if(s)s.textContent='—';
+    });
+    selNotes=[];renderCombo();return;
+  }
+  info.innerHTML=`<strong>Bill: ${fmt(bill)}</strong> &mdash; Customer ne kaunsa note diya?`;
+  [10,20,50,100,500,1000,5000].forEach(n=>{
+    const b=document.querySelector(`.note-btn[data-n="${n}"]`);
+    const s=document.getElementById('ns'+n);
+    if(!b||!s)return;
+    if(n<bill){b.className='note-btn insuf';b.disabled=true;s.innerHTML='&#10006; Kam'}
+    else{b.className='note-btn avail';b.disabled=false;const ch=n-bill;s.textContent=ch===0?'Exact!':'+'+Math.round(ch).toLocaleString('en-PK')}
+  });
+}
+
+function selectNote(n){if(n<curBill||curBill<=0)return;selNotes.push(n);renderCombo()}
+function removeNote(i){selNotes.splice(i,1);renderCombo()}
+
+function renderCombo(){
+  const row=document.getElementById('comboRow'),tot=document.getElementById('comboTotal'),bill=curBill;
+  if(!selNotes.length){
+    row.innerHTML='<span class="combo-empty">Koi note select nahi...</span>';
+    tot.style.display='none';
+    document.getElementById('frBill').textContent=bill>0?fmt(bill):'—';
+    document.getElementById('frGiven').textContent='—';document.getElementById('frChng').textContent='—';
+    document.getElementById('autoArrow').style.display='none';
+    clearAutoFloat();return;
+  }
+  const total=selNotes.reduce((s,n)=>s+n,0);
+  row.innerHTML=selNotes.map((n,i)=>`<span class="combo-chip">Rs.${n.toLocaleString('en-PK')}<button class="chip-rm" onclick="removeNote(${i})">&#10005;</button></span>`).join('');
+  tot.style.display='flex';document.getElementById('comboVal').textContent=fmt(total);
+  document.getElementById('frBill').textContent=fmt(bill);document.getElementById('frGiven').textContent=fmt(total);
+  const ch=total-bill;
+  if(ch<0){document.getElementById('frChng').textContent='Kam! '+fmt(Math.abs(ch));document.getElementById('autoArrow').style.display='none';clearAutoFloat()}
+  else{document.getElementById('frChng').textContent=ch===0?'Exact! Rs.0':fmt(ch);autoFillFloat(ch,total);document.getElementById('autoArrow').style.display='block'}
+}
+
+function autoFillFloat(changeAmt,custTotal){
+  autoFilled=true;
+  const floatEl=document.getElementById('iFloat'),custEl=document.getElementById('iCust');
+  const floatIr=document.getElementById('floatIr'),floatCard=document.getElementById('card-iFloat');
+  const floatTag=document.getElementById('floatTag'),floatHint=document.getElementById('floatHint');
+  floatEl.value=changeAmt;floatEl.classList.add('auto-val');
+  floatIr.classList.add('auto-glow');floatCard.classList.add('auto-filled');
+  floatTag.innerHTML='Step 3 &nbsp;<span class="auto-tag">&#9889; Auto</span>';
+  floatHint.innerHTML=`&#9989; Auto: <strong style="color:var(--gdx)">${fmt(changeAmt)}</strong> &mdash; Edit bhi kar sakte hain`;
+  custEl.value=custTotal;calc();
+  setTimeout(()=>floatIr.classList.remove('auto-glow'),600);
+}
+
+function clearAutoFloat(){
+  if(!autoFilled)return;autoFilled=false;
+  document.getElementById('iFloat').classList.remove('auto-val');
+  document.getElementById('floatIr').classList.remove('auto-glow');
+  document.getElementById('card-iFloat').classList.remove('auto-filled');
+  document.getElementById('floatTag').textContent='Step 3';
+  document.getElementById('floatHint').textContent='Change Float (PKR)';
+}
+
+function onFloatManualEdit(){
+  autoFilled=false;
+  document.getElementById('iFloat').classList.remove('auto-val');
+  document.getElementById('card-iFloat').classList.remove('auto-filled');
+  document.getElementById('floatTag').textContent='Step 3';
+  document.getElementById('floatHint').innerHTML='&#9998; Manually edit ho raha hai';
+  calc();
+}
+
+function calc(){
+  const it=+document.getElementById('iItems').value||0,dl=+document.getElementById('iDel').value||0,fl=+document.getElementById('iFloat').value||0,cp=+document.getElementById('iCust').value||0;
+  const bill=it+dl,ch=cp-bill;
+  document.getElementById('rBill').textContent=fmt(bill);updateNotes(bill);
+  const w=document.getElementById('warn');
+  if(cp>0&&ch<0){w.style.display='flex';document.getElementById('wAmt').textContent=Math.abs(Math.round(ch)).toLocaleString('en-PK');document.getElementById('rChng').textContent='Rs. 0'}
+  else{w.style.display='none';document.getElementById('rChng').textContent=fmt(Math.max(0,ch))}
+  document.getElementById('rOwes').textContent=fmt(fl+bill);
+  document.getElementById('addBtn').disabled=!(bill>0&&cp>=bill);
+}
+
+function addLog(){
+  const it=+document.getElementById('iItems').value||0,dl=+document.getElementById('iDel').value||0,fl=+document.getElementById('iFloat').value||0,cp=+document.getElementById('iCust').value||0,bill=it+dl;
+  const entry={
+    id:Date.now(),ts:Date.now(),
+    branch,bill,fl,cp,
+    chng:Math.max(0,cp-bill),
+    owes:fl+bill
+  };
+  orders.push(entry);
+  saveStorage();
+  renderHistory();updateSummary();
+  clearForm();setFocus('iItems');
+  document.querySelectorAll('.sc').forEach(c=>{c.style.transform='scale(1.04)';setTimeout(()=>c.style.transform='',220)});
+}
+
+function deleteEntry(id){
+  orders=orders.filter(o=>o.id!==id);
+  saveStorage();renderHistory();updateSummary();
+}
+
+function renderHistory(){
+  const tbody=document.getElementById('histTbody');
+  const table=document.getElementById('histTable');
+  const empty=document.getElementById('emptyHist');
+  document.getElementById('histCount').textContent=orders.length;
+  if(!orders.length){table.style.display='none';empty.style.display='block';return}
+  table.style.display='table';empty.style.display='none';
+  // newest first
+  const sorted=[...orders].reverse();
+  tbody.innerHTML=sorted.map((o,i)=>`
+    <tr>
+      <td><span class="idx-badge">${orders.length-i}</span></td>
+      <td><span class="time-chip">${fmtDate(o.ts)}<br>${fmtTime(o.ts)}</span></td>
+      <td><span class="br-tag">${o.branch}</span></td>
+      <td class="mono">${fmt(o.bill)}</td>
+      <td class="mono">${fmt(o.fl)}</td>
+      <td class="mono">${fmt(o.cp)}</td>
+      <td class="mono amber">${fmt(o.chng)}</td>
+      <td class="mono green">${fmt(o.owes)}</td>
+      <td><button class="del-row-btn" onclick="deleteEntry(${o.id})">&#10005;</button></td>
+    </tr>`).join('');
+}
+
+function updateSummary(){
+  document.getElementById('sO').textContent=orders.length;
+  document.getElementById('sB').textContent=fmt(orders.reduce((s,o)=>s+o.bill,0));
+  document.getElementById('sF').textContent=fmt(orders.reduce((s,o)=>s+o.fl,0));
+  document.getElementById('sS').textContent=fmt(orders.reduce((s,o)=>s+o.owes,0));
+}
+
+function clearForm(){
+  seq.forEach(id=>document.getElementById(id).value='');
+  ['rBill','rChng','rOwes'].forEach(id=>document.getElementById(id).textContent='Rs. 0');
+  document.getElementById('warn').style.display='none';
+  document.getElementById('addBtn').disabled=true;
+  document.getElementById('autoArrow').style.display='none';
+  selNotes=[];curBill=0;autoFilled=false;clearAutoFloat();updateNotes(0);
+}
+
+function resetSession(){
+  if(!confirm('Sirf is session ki entries hatani hain? (Puri history nahi hategi)'))return;
+  // reset summary only — keep history
+  clearForm();setFocus('iItems');
+}
+
+function clearHistory(){
+  if(orders.length&&!confirm('Sari history permanently delete hogi. Yakeen hai?'))return;
+  orders=[];saveStorage();renderHistory();updateSummary();
+}
+
+function tick(){
+  const n=new Date();let h=n.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;
+  document.getElementById('clk').textContent=String(h).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+':'+String(n.getSeconds()).padStart(2,'0')+' '+ap;
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('dt').textContent=days[n.getDay()]+', '+n.getDate()+' '+m[n.getMonth()]+' '+n.getFullYear();
+}
+tick();setInterval(tick,1000);
+loadStorage();
+setTimeout(()=>setFocus('iItems'),300);
+</script>
